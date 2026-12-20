@@ -1,0 +1,26 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local environment
+.env
+
+# Raw data
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/Steel_industry_data.csv
+
+# Processed data
+data/processed/*
+!data/processed/.gitkeep
+!data/processed/energy_features.csv
+
+# Generated figures
+reports/figures/*
+!reports/figures/.gitkeep

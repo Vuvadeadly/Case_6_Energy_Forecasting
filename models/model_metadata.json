@@ -1,0 +1,122 @@
+{
+    "created_at": "2026-12-20T17:47:15",
+    "target": "usage_kwh",
+    "forecast_horizon": "15 minutes ahead",
+    "forecast_mode": "rolling one-step-ahead",
+    "data_split": {
+        "train_samples": 24527,
+        "validation_samples": 5256,
+        "train_validation_samples": 29783,
+        "test_samples": 5256
+    },
+    "features": {
+        "selected_features": [
+            "usage_kwh",
+            "Lagging_Current_Reactive.Power_kVarh",
+            "Leading_Current_Reactive_Power_kVarh",
+            "Lagging_Current_Power_Factor",
+            "target_hour_sin",
+            "target_hour_cos",
+            "usage_lag_1",
+            "usage_lag_4",
+            "usage_rolling_mean_4"
+        ],
+        "numeric_features": [
+            "usage_kwh",
+            "Lagging_Current_Reactive.Power_kVarh",
+            "Leading_Current_Reactive_Power_kVarh",
+            "Lagging_Current_Power_Factor",
+            "target_hour_sin",
+            "target_hour_cos",
+            "usage_lag_1",
+            "usage_lag_4",
+            "usage_rolling_mean_4"
+        ],
+        "categorical_features": [],
+        "feature_count": 9,
+        "diagnostic_only_features": [
+            "target_load_type"
+        ]
+    },
+    "models": {
+        "random_forest": {
+            "file": "random_forest_final.joblib",
+            "best_params": {
+                "model__n_estimators": 700,
+                "model__min_samples_split": 5,
+                "model__min_samples_leaf": 5,
+                "model__max_features": 0.8,
+                "model__max_depth": 20
+            },
+            "cv_mae": 4.984058264808954,
+            "cv_mae_std": 0.7829920593096026,
+            "train_mae": 3.920448128646457
+        },
+        "catboost": {
+            "file": "catboost_final.cbm",
+            "best_params": {
+                "random_strength": 1,
+                "learning_rate": 0.07,
+                "l2_leaf_reg": 5,
+                "iterations": 1000,
+                "depth": 7,
+                "bagging_temperature": 1
+            },
+            "cv_mae": 4.771741441739792,
+            "cv_mae_std": 0.6878756444057047,
+            "train_mae": 3.7892969727218437
+        }
+    },
+    "validation_metrics": [
+        {
+            "Model": "CatBoost",
+            "MAE": 3.9572,
+            "RMSE": 8.9751,
+            "WAPE, %": 16.4383,
+            "R²": 0.9142,
+            "MAE improvement, %": 30.8564
+        },
+        {
+            "Model": "Random Forest",
+            "MAE": 3.9963,
+            "RMSE": 8.935,
+            "WAPE, %": 16.6005,
+            "R²": 0.915,
+            "MAE improvement, %": 30.174
+        },
+        {
+            "Model": "Persistence Baseline",
+            "MAE": 5.7232,
+            "RMSE": 12.6701,
+            "WAPE, %": 23.7741,
+            "R²": 0.829,
+            "MAE improvement, %": 0.0
+        }
+    ],
+    "test_metrics": [
+        {
+            "Model": "CatBoost",
+            "MAE": 3.5622,
+            "RMSE": 7.7467,
+            "WAPE, %": 14.4858,
+            "R²": 0.9382,
+            "MAE improvement, %": 28.9627
+        },
+        {
+            "Model": "Random Forest",
+            "MAE": 3.6768,
+            "RMSE": 7.8712,
+            "WAPE, %": 14.9518,
+            "R²": 0.9362,
+            "MAE improvement, %": 26.6773
+        },
+        {
+            "Model": "Persistence Baseline",
+            "MAE": 5.0145,
+            "RMSE": 11.6146,
+            "WAPE, %": 20.3918,
+            "R²": 0.8612,
+            "MAE improvement, %": 0.0
+        }
+    ]
+}
